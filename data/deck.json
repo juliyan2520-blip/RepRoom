@@ -977,6 +977,112 @@
 "q": "Where do your 10+ thumbnail references come from?",
 "a2": "Your own outliers, random outliers, niche channels' outliers on a DIFFERENT topic, thumbnails that caught your eye, and off-platform (posters, billboards).",
 "src": "Thumbnail tutorial"
+},
+{
+"id": "k17",
+"a": "work",
+"q": "A paradigm is a map. You have the wrong map. What happens if you try harder, or think more positive?",
+"a2": "Trying harder: you get lost faster. Thinking positive: you're still lost, you just care less. Fix the map first, then behaviour and attitude matter.",
+"src": "7 Habits"
+},
+{
+"id": "k18",
+"a": "work",
+"q": "What three things does a habit need (7 Habits)?",
+"a2": "Knowledge (what to do), skill (how to do it) and desire (want to do it). Miss one and it doesn't form.",
+"src": "7 Habits"
+},
+{
+"id": "k19",
+"a": "work",
+"q": "Dependence, independence, interdependence: what does each one sound like?",
+"a2": "Dependence: \"you\" take care of me. Independence: \"I\" can do it. Interdependence: \"we\" can do it together, better than my best alone. Habits 1-3 = private victory, 4-6 = public victory.",
+"src": "7 Habits"
+},
+{
+"id": "k20",
+"a": "channel",
+"q": "P/PC balance on YouTube: what are the golden eggs and what is the goose?",
+"a2": "Eggs = views and subs now. Goose = viewer trust (plus your health, skills, crew). Clickbait and trend-chasing get eggs now and slowly kill the goose.",
+"src": "7 Habits"
+},
+{
+"id": "k21",
+"a": "work",
+"q": "See → do → get: where do you start for a big change in results?",
+"a2": "With how you see (your paradigm). Changing only what you do works for small things.",
+"src": "7 Habits"
+},
+{
+"id": "k22",
+"a": "work",
+"q": "Reactive vs proactive people: what drives each?",
+"a2": "Reactive: feelings, circumstances, other people's behaviour. Proactive: chosen values. They feel the stimulus too, but choose the response.",
+"src": "7 Habits"
+},
+{
+"id": "k23",
+"a": "work",
+"q": "What's in the space between stimulus and response (Covey)?",
+"a2": "Your freedom to choose, with four gifts: self-awareness, imagination, conscience, independent will.",
+"src": "7 Habits"
+},
+{
+"id": "k24",
+"a": "work",
+"q": "Turn these into proactive language: \"I can't\", \"he makes me so mad\", \"I have to\".",
+"a2": "\"I choose not to / let's look at the alternatives\", \"I control my own feelings\", \"I will / I prefer\".",
+"src": "7 Habits"
+},
+{
+"id": "k25",
+"a": "work",
+"imp": "purple",
+"q": "Circle of Concern vs Circle of Influence: where do proactive people put their energy, and what happens?",
+"a2": "On the Circle of Influence (what they can do something about), so it grows. Reactive people focus on the Circle of Concern (algorithm, other people, the world) and their influence shrinks.",
+"src": "7 Habits"
+},
+{
+"id": "k26",
+"a": "work",
+"q": "Grit: what is it, and how strong is the evidence?",
+"a2": "Passion + perseverance for long-term goals (Duckworth). Real but modest link to success (2017 review of 88 studies); overlaps with conscientiousness, perseverance matters more than passion. One factor, not the secret.",
+"src": "7 Habits"
+},
+{
+"id": "k27",
+"a": "work",
+"q": "\"All things are created twice\": what are the two creations for a video?",
+"a2": "First mental (the script, the plan), then physical (filming and the edit). Most problems you fix in the edit are first-creation problems.",
+"src": "7 Habits"
+},
+{
+"id": "k28",
+"a": "channel",
+"q": "Management vs leadership (Covey). Which comes first?",
+"a2": "Management = doing things right. Leadership = doing the right things (\"Wrong jungle!\"). Leadership first: where is the channel going, before how well you edit.",
+"src": "7 Habits"
+},
+{
+"id": "k29",
+"a": "work",
+"q": "What four things does your center give you?",
+"a2": "Security (how stable you feel), guidance (direction), wisdom (perspective) and power (capacity to act). Only principles don't change, so they're the strongest center.",
+"src": "7 Habits"
+},
+{
+"id": "k30",
+"a": "work",
+"q": "Two daily questions from Habit 2?",
+"a2": "\"Is this getting me closer to my goal or further away?\" and \"Can I swap it for something that gets me closer?\"",
+"src": "7 Habits"
+},
+{
+"id": "k31",
+"a": "channel",
+"q": "The two questions for helping viewers (Habit 2)?",
+"a2": "\"How can I help the viewer more?\" (depth) and \"How can I help more viewers?\" (reach). You need both.",
+"src": "7 Habits"
 }
 ],
 "teach": [

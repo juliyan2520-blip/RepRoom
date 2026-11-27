@@ -918,6 +918,93 @@ const FIG = {
       + T(180, 240, "fewer people at each step, more trust", {hand:true, f:12, c:"var(--muted)"}),
       "", "Funnel: video, longer video, Discord, cheap product, coaching. Fewer people at each step, more trust.");
   },
+  territory(){
+    const road = (dx, col, dash) => `<path d="M${dx+20} 128 C ${dx+50} 108, ${dx+46} 82, ${dx+80} 76 S ${dx+120} 50, ${dx+132} 40" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" ${dash ? 'stroke-dasharray="8 7"' : ""}/>`;
+    return figWrap("0 0 360 196", ARROWDEF + box(8, 22, 150, 120, {stroke:"var(--orange)"}) + `<path d="M28 44 C 60 52, 70 96, 104 100 S 130 124, 142 128" fill="none" stroke="var(--orange)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7"/>` + `<path d="M28 128 C 52 108, 50 84, 84 78 S 124 52, 136 42" fill="none" stroke="var(--blue)" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>`
+      + box(202, 22, 150, 120, {stroke:"var(--blue)"}) + road(202, "var(--blue)", false)
+      + T(83, 16, "Map = paradigm", {f:12.5, w:800, c:"var(--orange)"}) + T(277, 16, "Territory = principles", {f:12.5, w:800, c:"var(--blue)"})
+      + arrow(162, 82, 196, 82) + T(83, 162, "can be wrong", {f:11, w:700, c:"var(--muted)"}) + T(277, 162, "always true", {f:11, w:700, c:"var(--muted)"})
+      + T(180, 188, "the closer they match, the better the map works", {hand:true, f:12, c:"var(--muted)"}),
+      "", "Two boxes: your map (a paradigm, can be wrong) next to the territory (principles, always true). The closer the map matches, the better it works.");
+  },
+  rocket(){
+    return figWrap("0 0 360 196", `<line x1="24" y1="20" x2="24" y2="150" stroke="var(--line)" stroke-width="2"/><line x1="24" y1="150" x2="346" y2="150" stroke="var(--line)" stroke-width="2"/>`
+      + `<path d="M24 146 L40 26 L66 128 Q 120 140 346 142" fill="var(--orange)" fill-opacity=".14" stroke="var(--orange)" stroke-width="3" stroke-linejoin="round"/>`
+      + T(54, 40, "lift-off", {a:"start", f:12.5, w:800, c:"var(--orange)"}) + T(342, 132, "🚀", {a:"end", f:18})
+      + T(196, 126, "the next half a million miles", {f:11.5, w:700, c:"var(--muted)"})
+      + T(30, 14, "effort ↑", {a:"start", f:11, w:700, c:"var(--muted)"}) + T(346, 168, "time →", {a:"end", f:11, w:700, c:"var(--muted)"})
+      + T(180, 188, "break the habit's pull once, then it carries you", {hand:true, f:12, c:"var(--muted)"}),
+      "", "Effort over time for a rocket: a huge spike at lift-off, then very little for the rest of the trip.");
+  },
+  ksd(){
+    const c = [[126,96,"var(--blue)","Knowledge","what to do"],[234,96,"var(--orange)","Skill","how to do"],[180,180,"var(--pink)","Desire","want to do"]];
+    return figWrap("0 0 360 290", c.map(([x,y,col]) => `<circle cx="${x}" cy="${y}" r="74" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="2.5"/>`).join("")
+      + c.map(([x,y,col,a,b],k) => T(x + (k===0?-26:k===1?26:0), y + (k===2?28:-8), a, {f:14, w:800, c:col}) + T(x + (k===0?-26:k===1?26:0), y + (k===2?46:10), b, {f:11.5, w:600, c:"var(--muted)"})).join("")
+      + T(180, 130, "Habit", {f:14, w:800}) + T(180, 280, "miss one and the habit doesn't form", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Three overlapping circles: knowledge (what to do), skill (how to do), desire (want to do). A habit sits where all three meet.");
+  },
+  maturity(){
+    const st = [["Dependence","\"you\"","var(--muted)"],["Independence","\"I\"","var(--blue)"],["Interdependence","\"we\"","var(--orange)"]];
+    return figWrap("0 0 360 262", ARROWDEF + st.map(([a,b,col],k) => { const x = 2 + k*122, y = 112 - k*44;
+        return box(x, y, 112, 54, {stroke:col, fill: k === 2 ? "var(--orange)" : "var(--paper)"}) + T(x+56, y+24, a, {f:k === 2 ? 10.5 : 12, w:800, c: k === 2 ? "#fff" : col}) + T(x+56, y+42, b, {f:12, w:700, c: k === 2 ? "#fff" : "var(--muted)"}); }).join("")
+      + arrow(70, 106, 120, 84) + arrow(192, 62, 242, 40)
+      + `<rect x="6" y="186" width="168" height="30" rx="8" fill="var(--blue)" fill-opacity=".14"/><rect x="186" y="186" width="168" height="30" rx="8" fill="var(--orange)" fill-opacity=".16"/>`
+      + T(90, 206, "Habits 1-3 · Private victory", {f:11.5, w:800, c:"var(--blue)"}) + T(270, 206, "Habits 4-6 · Public victory", {f:11.5, w:800, c:"var(--orange)"})
+      + `<rect x="6" y="224" width="348" height="30" rx="8" fill="var(--sunk)" stroke="var(--line)"/>` + T(180, 244, "Habit 7 · Sharpen the saw: renews all of them", {f:11.5, w:800}),
+      "", "Three steps up: dependence (you), independence (I), interdependence (we). Habits 1-3 are the private victory, 4-6 the public victory, habit 7 renews all.");
+  },
+  goose(){
+    const egg = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="17" fill="var(--orange)" stroke="var(--ink)" stroke-width="1.5"/>`;
+    return figWrap("0 0 360 226", box(8, 8, 164, 150, {stroke:"var(--orange)"}) + box(188, 8, 164, 150, {stroke:"var(--blue)"})
+      + T(90, 32, "P · Production", {f:13, w:800, c:"var(--orange)"}) + T(90, 50, "the golden eggs", {f:11, w:600, c:"var(--muted)"}) + egg(62, 86) + egg(90, 86) + egg(118, 86)
+      + T(90, 130, "views, subs, money", {f:11.5, w:700}) + T(90, 146, "this month", {f:11, w:600, c:"var(--muted)"})
+      + T(270, 32, "PC · Capability", {f:13, w:800, c:"var(--blue)"}) + T(270, 50, "the goose", {f:11, w:600, c:"var(--muted)"})
+      + T(270, 82, "viewer trust", {f:11.5, w:700}) + T(270, 100, "your health", {f:11.5, w:700}) + T(270, 118, "your skills", {f:11.5, w:700}) + T(270, 136, "your crew", {f:11.5, w:700})
+      + T(90, 180, "only eggs → goose dies", {f:11.5, w:800, c:"var(--red)"}) + T(270, 180, "only goose → no eggs", {f:11.5, w:800, c:"var(--red)"})
+      + T(180, 214, "keep both alive: that's the P/PC balance", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Two boxes: P, the golden eggs (views, subs, money this month) and PC, the goose (viewer trust, health, skills, crew). Only eggs kills the goose, only goose gives no eggs.");
+  },
+  seedoget(){
+    const n = [[180,52,"See","paradigm","var(--blue)"],[294,196,"Do","behaviour","var(--orange)"],[66,196,"Get","results","var(--pink)"]];
+    return figWrap("0 0 360 274", ARROWDEF + n.map(([x,y,a,b,col]) => `<circle cx="${x}" cy="${y}" r="42" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2.5"/>` + T(x, y+2, a, {f:17, w:800, c:col}) + T(x, y+20, b, {f:11, w:600, c:"var(--muted)"})).join("")
+      + arrow(214, 80, 262, 156) + arrow(250, 204, 112, 204) + arrow(90, 160, 144, 82)
+      + T(180, 264, "change how you see, and the doing and getting follow", {hand:true, f:12, c:"var(--muted)"}),
+      "", "A cycle of three: See (paradigm) leads to Do (behaviour) leads to Get (results), which feeds back into how you see.");
+  },
+  freedom(){
+    const gifts = ["Self-awareness","Imagination","Conscience","Independent will"];
+    return figWrap("0 0 360 302", ARROWDEF + box(100, 6, 160, 40, {stroke:"var(--ink)"}) + T(180, 31, "Stimulus", {f:14, w:800})
+      + arrow(180, 48, 180, 70) + box(20, 74, 320, 150, {stroke:"var(--blue)", fill:"var(--blue)"}) + `<rect x="20" y="74" width="320" height="150" rx="12" fill="var(--bg)" fill-opacity=".86"/>`
+      + T(180, 100, "Freedom to choose", {f:15, w:800, c:"var(--blue)"}) + T(180, 118, "the space in between", {f:11, w:600, c:"var(--muted)"})
+      + gifts.map((g,k) => { const x = 34 + (k%2)*150, y = 132 + Math.floor(k/2)*42; return box(x, y, 142, 32, {r:9, stroke:"var(--blue)", sw:1.5}) + T(x+71, y+21, g, {f:12, w:800}); }).join("")
+      + arrow(180, 226, 180, 248) + box(100, 252, 160, 40, {stroke:"var(--orange)", fill:"var(--orange)"}) + T(180, 277, "Response", {f:14, w:800, c:"#fff"}),
+      "", "Stimulus at the top, response at the bottom. In between: the freedom to choose, with four gifts: self-awareness, imagination, conscience, independent will.");
+  },
+  circles(){
+    const pair = (cx, inner, col, title, note) => `<circle cx="${cx}" cy="110" r="76" fill="var(--sunk)" stroke="var(--muted)" stroke-width="2"/><circle cx="${cx}" cy="110" r="${inner}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2.5"/>`
+      + T(cx, 52, "Concern", {f:11.5, w:800, c:"var(--muted)"}) + T(cx, inner > 30 ? 115 : 110 + inner + 16, "Influence", {f:12, w:800, c:col})
+      + T(cx, 210, title, {f:13, w:800, c:col}) + T(cx, 228, note, {f:11, w:600, c:"var(--muted)"});
+    const grow = [[-1,-1],[1,-1],[-1,1],[1,1]].map(([dx,dy]) => `<line x1="${90 + dx*37}" y1="${110 + dy*37}" x2="${90 + dx*49}" y2="${110 + dy*49}" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#fa)"/>`).join("");
+    return figWrap("0 0 360 256", ARROWDEF + pair(90, 50, "var(--blue)", "Proactive", "focus inside → it grows") + grow + pair(270, 20, "var(--red)", "Reactive", "focus outside → it shrinks")
+      + T(180, 252, "your energy goes where your attention goes", {hand:true, f:12, c:"var(--muted)"}),
+      "", "Two pairs of circles. Proactive: a big Circle of Influence inside the Circle of Concern, growing. Reactive: a tiny Circle of Influence, shrinking.");
+  },
+  twice(){
+    const house = (x, col, dash) => `<g fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" ${dash ? 'stroke-dasharray="6 5"' : ""}><polygon points="${x},70 ${x+50},32 ${x+100},70"/><rect x="${x+10}" y="70" width="80" height="58"/><rect x="${x+40}" y="94" width="20" height="34"/><rect x="${x+18}" y="80" width="16" height="14"/><rect x="${x+66}" y="80" width="16" height="14"/></g>`;
+    return figWrap("0 0 360 228", ARROWDEF + box(8, 10, 150, 140, {stroke:"var(--blue)", fill:"var(--blue)"}) + `<rect x="8" y="10" width="150" height="140" rx="12" fill="var(--bg)" fill-opacity=".88"/>` + house(33, "var(--blue)", true)
+      + box(202, 10, 150, 140, {stroke:"var(--ink)"}) + house(227, "var(--ink)", false) + arrow(164, 80, 196, 80)
+      + T(83, 172, "1st: mental", {f:13, w:800, c:"var(--blue)"}) + T(277, 172, "2nd: physical", {f:13, w:800})
+      + T(83, 190, "blueprint · script", {f:11, w:600, c:"var(--muted)"}) + T(277, 190, "house · edit", {f:11, w:600, c:"var(--muted)"})
+      + T(180, 218, "measure twice, cut once", {hand:true, f:12, c:"var(--muted)"}),
+      "", "A dashed blueprint house (first creation, mental) and a built house (second creation, physical).");
+  },
+  center(){
+    const s = [[180,34,"Security","how stable you feel","var(--blue)"],[300,128,"Guidance","your direction","var(--orange)"],[180,222,"Power","your capacity to act","var(--pink)"],[60,128,"Wisdom","your perspective","var(--violet)"]];
+    return figWrap("0 0 360 262", s.map(([x,y]) => `<line x1="180" y1="128" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="2.5"/>`).join("")
+      + `<circle cx="180" cy="128" r="50" fill="var(--ink)"/>` + T(180, 124, "Principles", {f:13.5, w:800, c:"var(--bg)"}) + T(180, 142, "at the center", {f:10.5, w:700, c:"var(--orange)"})
+      + s.map(([x,y,a,b,col]) => box(x-56, y-24, 112, 48, {stroke:col}) + T(x, y-3, a, {f:13, w:800, c:col}) + T(x, y+14, b, {f:10, w:600, c:"var(--muted)"})).join(""),
+      "", "Principles at the center, connected to four things they give you: security, guidance, wisdom and power.");
+  },
 };
 
 /* ---------- books: chapter notes he can read and edit ---------- */
