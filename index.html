@@ -1005,6 +1005,47 @@ const FIG = {
       + s.map(([x,y,a,b,col]) => box(x-56, y-24, 112, 48, {stroke:col}) + T(x, y-3, a, {f:13, w:800, c:col}) + T(x, y+14, b, {f:10, w:600, c:"var(--muted)"})).join(""),
       "", "Principles at the center, connected to four things they give you: security, guidance, wisdom and power.");
   },
+  program(){
+    const st = [["Habit 1","You're the","programmer","var(--blue)"],["Habit 2","Write the","program","var(--violet)"],["Habit 3","Run the","program","var(--orange)"]];
+    return figWrap("0 0 360 136", ARROWDEF + st.map(([h,a,b,col],k) => { const x = 4 + k*124;
+        return box(x, 26, 104, 70, {stroke:col, fill: k === 2 ? col : "var(--paper)"}) + T(x+52, 16, h, {f:11.5, w:800, c:col})
+          + T(x+52, 56, a, {f:12, w:700, c: k === 2 ? "#fff" : "var(--ink)"}) + T(x+52, 74, b, {f:13, w:800, c: k === 2 ? "#fff" : "var(--ink)"}); }).join("")
+      + arrow(110, 61, 126, 61) + arrow(234, 61, 250, 61)
+      + T(180, 126, "habit 3 = live it, every day", {hand:true, f:12, c:"var(--muted)"}),
+      "", "Three steps: Habit 1, you're the programmer. Habit 2, write the program. Habit 3, run the program.");
+  },
+  matrix(){
+    const q = [[0,0,"I","Crises","var(--red)",["video due tomorrow","render crashed","exam tomorrow"]],
+               [1,0,"II","Growth","var(--blue)",["plan the week","learn AI editing","friends, gym, sleep"]],
+               [0,1,"III","Interruptions","var(--orange)",["most notifications","other people's asks","most messages"]],
+               [1,1,"IV","Time wasters","var(--muted)",["endless scrolling","random videos","busy work"]]];
+    return figWrap("0 0 360 318", T(111, 16, "Urgent", {f:12.5, w:800, c:"var(--muted)"}) + T(277, 16, "Not urgent", {f:12.5, w:800, c:"var(--muted)"})
+      + `<g transform="rotate(-90 12 90)">${T(12, 94, "Important", {f:12, w:800, c:"var(--muted)"})}</g><g transform="rotate(-90 12 222)">${T(12, 226, "Not important", {f:12, w:800, c:"var(--muted)"})}</g>`
+      + q.map(([cx,cy,n,t,col,ex]) => { const x = 30 + cx*166, y = 26 + cy*132, two = n === "II";
+        return box(x, y, 160, 124, {stroke:col, sw: two ? 3 : 2, fill: two ? "var(--blue)" : "var(--paper)"}) + (two ? `<rect x="${x}" y="${y}" width="160" height="124" rx="12" fill="var(--bg)" fill-opacity=".8"/>` : "")
+          + T(x+12, y+26, n, {a:"start", f:18, w:800, c:col}) + T(x+(n.length > 2 ? 46 : n.length > 1 ? 38 : 28), y+25, t, {a:"start", f:11.5, w:800, c:col})
+          + ex.map((e,i) => T(x+14, y+54 + i*20, "· " + e, {a:"start", f:11, w:600})).join(""); }).join("")
+      + T(277, 312, "effective people live in II", {hand:true, f:12.5, c:"var(--blue)"}),
+      "", "Time management matrix. I: urgent and important (crises). II: important, not urgent (prevention and growth). III: urgent, not important (interruptions). IV: neither (time wasters).");
+  },
+  delegate(){
+    const side = (x, col, title, lines) => box(x, 30, 166, 128, {stroke:col}) + T(x+83, 20, title, {f:13, w:800, c:col})
+      + lines.map((l,i) => T(x+83, 60 + i*28, l, {f: i ? 11.5 : 12, w: i ? 700 : 800, c: i ? "var(--ink)" : col})).join("");
+    return figWrap("0 0 360 196", side(4, "var(--red)", "Gofer", ["\"do this, then that\"", "you pick the method", "you check every step", "you own the result"])
+      + side(190, "var(--blue)", "Stewardship", ["\"here's the goal\"", "they pick the method", "they report back", "they own the result"])
+      + T(180, 186, "trust is the highest form of motivation", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Gofer delegation: you give instructions, pick the method, check every step and own the result. Stewardship: you give the goal, they pick the method, report back and own the result.");
+  },
+  bank(){
+    const list = (x, col, items) => items.map((s,i) => T(x, 58 + i*26, s, {f:11.5, w:700, c:col})).join("");
+    return figWrap("0 0 360 228", T(68, 22, "Deposits", {f:13, w:800, c:"var(--blue)"}) + T(180, 22, "Trust", {f:13, w:800}) + T(298, 22, "Withdrawals", {f:13, w:800, c:"var(--red)"})
+      + list(68, "var(--blue)", ["+ kindness","+ honesty","+ keeping promises"]) + list(298, "var(--red)", ["− disrespect","− cutting you off","− broken trust"])
+      + box(140, 32, 80, 104, {stroke:"var(--ink)"}) + `<rect x="146" y="70" width="68" height="60" rx="7" fill="var(--blue)" fill-opacity=".35"/>` + T(180, 52, "balance", {f:10.5, w:700, c:"var(--muted)"})
+      + T(180, 164, "High balance → easy, instant communication", {f:11.5, w:800, c:"var(--blue)"})
+      + T(180, 186, "Overdrawn → you weigh every word", {f:11.5, w:800, c:"var(--red)"})
+      + T(180, 216, "every interaction is a deposit or a withdrawal", {hand:true, f:12, c:"var(--muted)"}),
+      "", "Emotional Bank Account: deposits (kindness, honesty, keeping promises) build trust, withdrawals (disrespect, cutting you off, broken trust) drain it. High balance = easy communication, overdrawn = tension.");
+  },
 };
 
 /* ---------- books: chapter notes he can read and edit ---------- */

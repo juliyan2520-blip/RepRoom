@@ -1083,6 +1083,100 @@
 "q": "The two questions for helping viewers (Habit 2)?",
 "a2": "\"How can I help the viewer more?\" (depth) and \"How can I help more viewers?\" (reach). You need both.",
 "src": "7 Habits"
+},
+{
+"id": "k32",
+"a": "channel",
+"q": "Why should your crew help write the channel's mission statement, instead of you writing it alone?",
+"a2": "No involvement, no commitment. People only own a mission they helped shape. Successful ones have a short version (a few words) and a longer, specific one.",
+"src": "7 Habits"
+},
+{
+"id": "k33",
+"a": "work",
+"imp": "purple",
+"q": "Principles: 100% of the time or 98%?",
+"a2": "100%. It's easier to stick with your principles 100% of the time than 98% of the time.",
+"src": "7 Habits"
+},
+{
+"id": "k34",
+"a": "work",
+"q": "Habits 1, 2 and 3 as a computer program?",
+"a2": "Habit 1: you're the programmer. Habit 2: write the program. Habit 3: run the program, live it.",
+"src": "7 Habits"
+},
+{
+"id": "k35",
+"a": "work",
+"q": "The four quadrants of the time management matrix, and where effective people spend their time?",
+"a2": "I urgent + important (crises), II important not urgent (planning, learning, relationships, health), III urgent not important (interruptions), IV neither (time wasters). Effective people live in Quadrant II.",
+"src": "7 Habits"
+},
+{
+"id": "k36",
+"a": "work",
+"imp": "purple",
+"q": "Finish the line: \"The enemy of the best is...\"",
+"a2": "\"...the good.\" You're always saying no to something. If it's not the urgent good stuff, it's the important stuff.",
+"src": "7 Habits"
+},
+{
+"id": "k37",
+"a": "work",
+"q": "10 units of time and energy in each quadrant gives back how much?",
+"a2": "I: 10. II: 15-100. III: 2. IV: 0.",
+"src": "7 Habits"
+},
+{
+"id": "k38",
+"a": "channel",
+"q": "Gofer delegation vs stewardship delegation?",
+"a2": "Gofer: \"do this, do that\", you control the method and every decision. Stewardship: you agree on the result, they pick the method and own it. Slower at the start, worth it.",
+"src": "7 Habits"
+},
+{
+"id": "k39",
+"a": "channel",
+"q": "The five things to agree on up front in stewardship delegation?",
+"a2": "Desired results, guidelines, resources, accountability, consequences.",
+"src": "7 Habits"
+},
+{
+"id": "k40",
+"a": "channel",
+"imp": "purple",
+"q": "After you've trained your editor, who's the boss of the edit, and how do you check in?",
+"a2": "They are. They own it, you don't. They show you everything once a week (or every 2 days), and you help when you have time: \"You don't help me, I help you.\" Trust is the highest form of motivation.",
+"src": "7 Habits"
+},
+{
+"id": "k41",
+"a": "work",
+"q": "Efficiency or effectiveness: with things? With people?",
+"a2": "Efficiency with things and tasks, effectiveness with people. You can't put a 15-minute limit on a hard conversation.",
+"src": "7 Habits"
+},
+{
+"id": "k42",
+"a": "work",
+"q": "What's the Emotional Bank Account?",
+"a2": "The trust built up in a relationship. Kindness, honesty and kept commitments are deposits; disrespect, cutting people off and betrayal are withdrawals. High balance = easy, instant communication. Overdrawn = you weigh every word.",
+"src": "7 Habits"
+},
+{
+"id": "k43",
+"a": "work",
+"q": "The first three major deposits into an Emotional Bank Account?",
+"a2": "Understanding the individual (what matters to them), attending to the little things, keeping commitments.",
+"src": "7 Habits"
+},
+{
+"id": "k44",
+"a": "work",
+"q": "How long does Covey say to spend planning your week, and how?",
+"a2": "About 30 minutes. Go through your roles, pick what you want to accomplish in each, and schedule it before the week fills up. Schedule your priorities, don't prioritise your schedule.",
+"src": "7 Habits"
 }
 ],
 "teach": [
