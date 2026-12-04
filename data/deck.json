@@ -1177,6 +1177,41 @@
 "q": "How long does Covey say to spend planning your week, and how?",
 "a2": "About 30 minutes. Go through your roles, pick what you want to accomplish in each, and schedule it before the week fills up. Schedule your priorities, don't prioritise your schedule.",
 "src": "7 Habits"
+},
+{
+"id": "k45",
+"a": "work",
+"q": "The last three Emotional Bank Account deposits?",
+"a2": "Clarifying expectations (roles and goals, up front), showing personal integrity (be loyal to those not present), apologising sincerely when you make a withdrawal.",
+"src": "7 Habits"
+},
+{
+"id": "k46",
+"a": "work",
+"q": "Why defend people who aren't in the room?",
+"a2": "When you defend the absent, you keep the trust of the present. If you talk badly about someone behind their back, the person you're talking to assumes you'd do it to them too.",
+"src": "7 Habits"
+},
+{
+"id": "k47",
+"a": "work",
+"q": "Why does Covey say making teammates compete backfires?",
+"a2": "A bonus for the most hours or a race to a prize turns a team into Win-Lose: only one wins, so everyone else's success becomes a threat. Reward the shared result instead.",
+"src": "7 Habits"
+},
+{
+"id": "k48",
+"a": "work",
+"q": "What is Win-Win or No Deal?",
+"a2": "If you can't find a solution that truly satisfies both of you, you agree not to make a deal at all. It frees you from pushing or manipulating, because you don't need the deal.",
+"src": "7 Habits"
+},
+{
+"id": "k49",
+"a": "work",
+"q": "The six paradigms of human interaction?",
+"a2": "Win-Win, Win-Lose, Lose-Win, Lose-Lose, Win, and Win-Win or No Deal.",
+"src": "7 Habits"
 }
 ],
 "teach": [

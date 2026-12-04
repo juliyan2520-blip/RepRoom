@@ -1046,6 +1046,16 @@ const FIG = {
       + T(180, 216, "every interaction is a deposit or a withdrawal", {hand:true, f:12, c:"var(--muted)"}),
       "", "Emotional Bank Account: deposits (kindness, honesty, keeping promises) build trust, withdrawals (disrespect, cutting you off, broken trust) drain it. High balance = easy communication, overdrawn = tension.");
   },
+  winwin(){
+    const c = [["Win-Win","me ✓","you ✓","var(--blue)",true],["Win-Lose","me ✓","you ✗","var(--orange)"],["Lose-Win","me ✗","you ✓","var(--orange)"],
+               ["Lose-Lose","me ✗","you ✗","var(--red)"],["Win","me ✓","you: don't care","var(--muted)"],["Win-Win or","No Deal","both ✓ or walk","var(--blue)",true]];
+    return figWrap("0 0 360 236", c.map(([t,a,b,col,good],k) => { const x = 2 + (k%3)*120, y = 6 + Math.floor(k/3)*102;
+        return box(x, y, 116, 92, {stroke:col, sw: good ? 3 : 2, fill: k === 0 ? "var(--blue)" : "var(--paper)"})
+          + T(x+58, y+28, t, {f:12.5, w:800, c: k === 0 ? "#fff" : col}) + T(x+58, y+52, a, {f: k === 5 ? 12.5 : 12, w:800, c: k === 0 ? "#fff" : k === 5 ? col : "var(--ink)"})
+          + T(x+58, y+74, b, {f:11, w:700, c: k === 0 ? "#fff" : "var(--muted)"}); }).join("")
+      + T(180, 228, "in life, think win-win. games are win-lose.", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Six paradigms: Win-Win (both win), Win-Lose, Lose-Win, Lose-Lose, Win (only my win matters), and Win-Win or No Deal (both win or we walk away).");
+  },
 };
 
 /* ---------- books: chapter notes he can read and edit ---------- */
