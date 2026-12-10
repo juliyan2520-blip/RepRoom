@@ -366,6 +366,7 @@ body.playing{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .foot{font-size:12px;color:var(--muted);text-align:center}
 @media (max-width:420px){.pair{grid-template-columns:1fr}.area{grid-template-columns:minmax(0,1fr) 80px 40px}.q{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}}
+body.booksonly .top, body.booksonly #nav, body.booksonly .foot{display:none !important}
 </style>
 </head>
 <body>
@@ -577,6 +578,9 @@ function md(src, opt){
 }
 
 /* ---------- tabs ---------- */
+// ?books = books-only mode, used inside Juliyan HQ: just the shelf and the book pages, no header, tabs or library.
+const BOOKS_ONLY = new URLSearchParams(location.search).has("books");
+if (BOOKS_ONLY) document.body.classList.add("booksonly");
 let TAB = "read";
 const LIB = { cat:"all", len:"any" };
 function go(tab){
@@ -651,6 +655,11 @@ function viewRead(){
     listHTML = (LIB.cat !== "all" ? bundleHTML(bundles[0]) : "") + `<div class="rlist">${rs.map(item).join("") || `<p class="muted">Nothing at this length here. Try another filter.</p>`}</div>`;
   }
   const nRead = S.R.reads.filter(r => readState(r.id)).length;
+  if (BOOKS_ONLY){
+    $("#view").innerHTML = `<div class="wrap" style="gap:12px">${shelfHTML()}</div>`;
+    document.querySelectorAll("[data-book]").forEach(b => b.onclick = () => openBook(b.dataset.book));
+    return;
+  }
   $("#view").innerHTML = `
   <div class="wrap" style="gap:12px">
     ${shelfHTML()}
@@ -1209,7 +1218,7 @@ function openBook(id){
       ${open ? `<div class="secs">${c.sections.map(s => `<button class="seclink" data-rsec="${s.id}"><span>${esc(s.title)}</span>${s.imp ? (s.imp === "key" ? `<span class="star">★</span>` : `<i class="dot ${s.imp}"></i>`) : ""}${bookState().bookread[s.id] ? `<span class="done">✓</span>` : ""}</button>`).join("")}</div>` : ""}
     </article>`; }).join("")).join("");
   $("#view").innerHTML = `<div class="wrap" style="gap:14px">
-    <div class="row"><button class="back" id="bb">← Read</button></div>
+    <div class="row"><button class="back" id="bb">← ${BOOKS_ONLY ? "Books" : "Read"}</button></div>
     <div><h1 class="btitle">${esc(b.title)}</h1><p class="small muted" style="margin:2px 0 0">${esc(b.author)} · ${esc(b.dek)}</p></div>
     ${AUDIO_BOOKS.has(b.id) ? `<button class="btn listen" id="lisall">▶ Listen to the whole book</button>` : ""}
     <p class="small muted legend2" style="margin:0"><span><i class="dot purple"></i> your purple</span><span><i class="dot blue"></i> your blue</span><span><span class="star">★</span> key for you</span></p>
