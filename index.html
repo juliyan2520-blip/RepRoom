@@ -1263,7 +1263,8 @@ function openBookRead(bid, cid, sid, editing){
   $("#edt").onclick = () => openBookRead(bid, cid, sid, !editing);
   const lb = $("#lis"); if (lb) lb.onclick = () => Listen.play(bid, cid);
   if (editing){
-    document.querySelectorAll("textarea.edit").forEach(t => { const fit = () => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 4) + "px"; }; fit(); t.oninput = fit; });
+    // Grow each box to its text without the page jumping: hold the page height while measuring, then put the scroll back.
+    document.querySelectorAll("textarea.edit").forEach(t => { const fit = () => { const y = scrollY, r = document.documentElement, k = r.style.minHeight; r.style.minHeight = r.scrollHeight + "px"; t.style.height = "auto"; t.style.height = (t.scrollHeight + 4) + "px"; r.style.minHeight = k; if (scrollY !== y) scrollTo(0, y); }; fit(); t.oninput = fit; });
     document.querySelectorAll("[data-reset]").forEach(x => x.onclick = () => { delete st.notes[x.dataset.reset]; persist(); openBookRead(bid, cid, sid, true); });
     $("#save").onclick = () => {
       document.querySelectorAll("textarea.edit").forEach(t => { const s = c.sections.find(x => x.id === t.dataset.ed); const v = t.value.replace(/\s+$/, ""); if (v === s.md) delete st.notes[s.id]; else st.notes[s.id] = v; });
