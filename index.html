@@ -1063,6 +1063,72 @@ const FIG = {
       + T(180, 228, "in life, think win-win. games are win-lose.", {hand:true, f:12.5, c:"var(--muted)"}),
       "", "Six paradigms: Win-Win (both win), Win-Lose, Lose-Win, Lose-Lose, Win (only my win matters), and Win-Win or No Deal (both win or we walk away).");
   },
+  fivedims(){
+    const L = [["Processes","how you find the solution","var(--violet)"],["Systems","what gets rewarded","var(--pink)"],["Agreements","results, guidelines, resources…","var(--orange)"],["Relationships","trust, the bank account","var(--blue)"],["Character","integrity, maturity, abundance","var(--ink)"]];
+    return figWrap("0 0 360 236", L.map(([t,s,col],k) => { const w = 200 + k*38, x = 180 - w/2, y = 6 + k*42;
+        return box(x, y, w, 36, {stroke:col, sw: k === 4 ? 3 : 2, r:10}) + T(180, y+16, t, {f:13, w:800, c:col}) + T(180, y+30, s, {f:10.5, w:600, c:"var(--muted)"}); }).join("")
+      + T(180, 230, "each layer stands on the one below", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Five dimensions of Win-Win stacked: Character at the base, then Relationships, Agreements, Systems and Processes on top.");
+  },
+  courage(){
+    const q = [[0,0,"Lose-Win","nice, gives in","var(--orange)"],[1,0,"Win-Win","both win","var(--blue)"],[0,1,"Lose-Lose","nobody wins","var(--red)"],[1,1,"Win-Lose","runs people over","var(--orange)"]];
+    return figWrap("0 0 360 262", ARROWDEF + arrow(40, 222, 40, 12) + arrow(40, 222, 352, 222)
+      + T(22, 117, "consideration", {f:11.5, w:800, c:"var(--muted)", a:"middle"}).replace("<text ", `<text transform="rotate(-90 22 117)" `)
+      + T(196, 246, "courage", {f:11.5, w:800, c:"var(--muted)"})
+      + q.map(([cx,cy,t,s,col]) => { const x = 50 + cx*150, y = 14 + cy*102, win = t === "Win-Win";
+          return box(x, y, 144, 96, {stroke:col, sw: win ? 3 : 2, fill: win ? "var(--blue)" : "var(--paper)"}) + T(x+72, y+44, t, {f:14, w:800, c: win ? "#fff" : col}) + T(x+72, y+64, s, {f:11, w:600, c: win ? "#fff" : "var(--muted)"}); }).join(""),
+      "Maturity = high courage AND high consideration.", "A grid of courage (left to right) and consideration (bottom to top): Lose-Lose low on both, Lose-Win high consideration only, Win-Lose high courage only, Win-Win high on both.");
+  },
+  epl(){
+    const s = [["1","Ethos","your credibility","var(--blue)"],["2","Pathos","their feelings","var(--pink)"],["3","Logos","your logic","var(--violet)"]];
+    return figWrap("0 0 360 120", ARROWDEF + s.map(([n,t,d,col],k) => { const x = 4 + k*122;
+        return box(x, 14, 106, 76, {stroke:col, sw:2.5}) + T(x+53, 46, t, {f:15, w:800, c:col}) + T(x+53, 66, d, {f:11, w:600, c:"var(--muted)"})
+          + `<circle cx="${x+14}" cy="${16}" r="10" fill="${col}"/>` + T(x+14, 20, n, {f:11, w:800, c:"#fff"}) + (k < 2 ? arrow(x+108, 52, x+120, 52) : ""); }).join("")
+      + T(180, 112, "character first, logic last", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Seek to be understood in this order: 1 Ethos, your credibility; 2 Pathos, their feelings; 3 Logos, your logic.");
+  },
+  trustlevels(){
+    const p = [[92,180,"Defensive","Win-Lose or Lose-Win","var(--red)"],[188,124,"Respectful","compromise: 1 + 1 = 1½","var(--orange)"],[284,68,"Synergistic","Win-Win: 1 + 1 = 3","var(--blue)"]];
+    return figWrap("0 0 360 262", ARROWDEF + arrow(40, 230, 40, 14) + arrow(40, 230, 350, 230)
+      + T(22, 122, "trust", {f:11.5, w:800, c:"var(--muted)"}).replace("<text ", `<text transform="rotate(-90 22 122)" `)
+      + T(196, 254, "cooperation", {f:11.5, w:800, c:"var(--muted)"})
+      + `<line x1="60" y1="212" x2="320" y2="40" stroke="var(--line)" stroke-width="3" stroke-dasharray="5 6"/>`
+      + p.map(([x,y,t,s,col]) => `<circle cx="${x}" cy="${y}" r="9" fill="${col}"/>` + T(x, y+26, t, {f:13, w:800, c:col}) + T(x, y+42, s, {f:10.5, w:600, c:"var(--muted)"})).join(""),
+      "", "Three levels of communication: low trust and cooperation is defensive, the middle is respectful compromise, high trust and cooperation is synergistic Win-Win.");
+  },
+  saw4(){
+    const d = [["Physical","exercise, food, sleep","var(--blue)"],["Mental","read, plan, write","var(--violet)"],["Spiritual","values, meditation","var(--pink)"],["Social / Emotional","service, empathy, synergy","var(--orange)"]];
+    return figWrap("0 0 360 236", d.map(([t,s,col],k) => { const x = 4 + (k%2)*184, y = 6 + Math.floor(k/2)*120;
+        return box(x, y, 168, 104, {stroke:col, sw:2.5}) + T(x+84, y+(k%2 ? 0 : 0)+46, t, {f:14, w:800, c:col}) + T(x+84, y+68, s, {f:11, w:600, c:"var(--muted)"}); }).join("")
+      + `<circle cx="180" cy="118" r="30" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>` + T(180, 115, "you", {f:13, w:800}) + T(180, 131, "the saw", {f:10, w:600, c:"var(--muted)"}),
+      "Renew all four, in balance.", "Four dimensions of renewal around you: physical, mental, spiritual and social/emotional.");
+  },
+  spiral(){
+    const w = ["Learn","Commit","Do"], col = ["var(--blue)","var(--pink)","var(--violet)"], pts = [];
+    for (let i = 0; i < 7; i++) pts.push([30 + i*50, 196 - i*27]);
+    const path = pts.map((p,i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+    return figWrap("0 0 360 222", ARROWDEF + `<path d="${path}" fill="none" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`
+      + arrow(pts[5][0], pts[5][1], pts[6][0] - 6, pts[6][1] + 3)
+      + pts.slice(0, 6).map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="8" fill="${col[i%3]}"/>` + T(x, y + 26, w[i%3], {f:12.5, w:800, c:col[i%3]})).join("")
+      + T(350, 150, "a bit higher", {f:11.5, w:700, c:"var(--muted)", a:"end"}) + T(350, 166, "every round", {f:11.5, w:700, c:"var(--muted)", a:"end"}),
+      "", "An upward line of steps: learn, commit, do, then learn, commit, do again, a bit higher each round.");
+  },
+  apple3(){
+    const c = [["Empathy","for the customer","var(--blue)"],["Focus","say no to the rest","var(--pink)"],["Impute","the cover counts","var(--violet)"]];
+    return figWrap("0 0 360 140", c.map(([t,s,col],k) => { const x = 62 + k*118;
+        return `<circle cx="${x}" cy="64" r="54" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-width="2.5"/>` + T(x, 62, t, {f:15, w:800, c:col}) + T(x, 80, s, {f:9.5, w:700, c:"var(--muted)"}); }).join("")
+      + T(180, 134, "one page, all three equally important", {hand:true, f:12, c:"var(--muted)"}),
+      "", "Apple's three principles: Empathy, Focus and Impute.");
+  },
+  team(){
+    const p = [["Jobs","talks to people","the face","var(--blue)"],["Wozniak","builds the computers","engineering","var(--pink)"],["Markkula","business, marketing","experience","var(--violet)"]];
+    return figWrap("0 0 360 214", p.map(([n,a,b,col],k) => { const x = 4 + k*120;
+        return box(x, 8, 112, 84, {stroke:col, sw:2.5}) + T(x+56, 38, n, {f:14, w:800, c:col}) + T(x+56, 58, a, {f:10.5, w:700}) + T(x+56, 76, b, {f:10.5, w:600, c:"var(--muted)"})
+          + `<line x1="${x+56}" y1="92" x2="180" y2="146" stroke="${col}" stroke-width="2.5"/>`; }).join("")
+      + `<circle cx="180" cy="162" r="28" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>` + T(180, 167, "Apple", {f:13, w:800})
+      + T(180, 208, "nobody had all the skills", {hand:true, f:12.5, c:"var(--muted)"}),
+      "", "Jobs (talks to people, the face), Wozniak (builds the computers) and Markkula (business and marketing) together make Apple.");
+  },
 };
 
 /* ---------- books: chapter notes he can read and edit ---------- */
